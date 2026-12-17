@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ID8NXT — 2:07 a.m.</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffbb45;--line:#ffffff30}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:#08141d;color:#fff8ec;font:16px Arial,sans-serif}
+header,nav,.row,.films{display:flex;align-items:center;justify-content:space-between}
+header{position:fixed;inset:0 0 auto;z-index:2;padding:0 5vw;height:68px;background:#08141df5;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+.logo{font-size:24px;font-weight:1000;letter-spacing:-1.6px}
+span,small,a:hover,[aria-current]{color:var(--gold)}
+nav{gap:3vw;font-size:14px;color:#b9c6cc}
+section{min-height:100svh;padding:98px 6vw 36px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:3vh}
+#concept{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5vw;background:radial-gradient(ellipse at right,#153953,transparent 70%)}
+small,figcaption{font:12px monospace;text-transform:uppercase;letter-spacing:2px}
+h1,h2{font-weight:500;letter-spacing:-.055em;line-height:1;margin:0;font-size:clamp(36px,5vw,86px)}
+h1{margin:20px 0}
+p{font:clamp(17px,1.34vw,24px)/1.53 Georgia,serif;color:#e0e5e5;max-width:62ch;margin:0 0 26px}
+.art{height:70svh;background:url(board.png) 50% 2% / max(315%,400svh) auto no-repeat;border-radius:4px;position:relative}
+.art:after{content:"2:07 AM";position:absolute;bottom:0;left:0;right:0;padding:22% 6% 5%;background:linear-gradient(transparent,#04111de6);font:bold 4vw monospace;letter-spacing:-.06em}
+.next,button{display:inline-block;background:none;border:1px solid #ffbb4580;border-radius:40px;color:var(--gold);padding:12px 19px;font:14px Arial;cursor:pointer}
+.next:hover,button:hover{background:var(--gold);color:#08141d}
+#storyboard{background:#102532}
+.board{display:block;align-self:center;cursor:zoom-in}
+img{display:block;max-width:100%;max-height:66svh}
+.films{gap:3vw;align-items:flex-start}
+figure{margin:0}
+video{display:block;background:black;width:100%;height:auto}
+figure:first-child{width:min(63vw,110vh)}
+figure:last-child{width:min(20vw,34.8vh)}
+figcaption{margin-top:15px;color:#b9c6cc}
+@media(max-aspect-ratio: 6/5){
+#concept{display:flex;align-items:stretch}
+.art{height:43vw;order:-1;background-size:310% auto}
+.art:after{font-size:8vw}
+}
+@media(max-width:720px){
+header{height:56px}.logo{font-size:19px}nav{font-size:12px}
+section{padding:84px 5vw 32px}
+.films{flex-direction:column;gap:30px;align-items:center}
+figure:first-child{width:100%}figure:last-child{width:min(70vw,36vh)}
+.row{flex-wrap:wrap;gap:15px}
+html{scroll-snap-type:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}}
+</style>
+<header><a class="logo" href="#concept">ID<span>8</span>NXT</a>
+<nav><a href="#concept" aria-current="location">Concept</a><a href="#storyboard">Storyboard</a><a href="#videos">Videos</a></nav></header>
+<main>
+<section id="concept">
+<div><small>01 / 03</small>
+<h1>The concept</h1>
+<p>At 2:07 a.m., while the support team slept, a customer stranded at an airport with a cancelled flight typed a frantic message into WhatsApp, expecting hours of silence. Instead, within seconds, the company's new assistant replied by name, rebooked her onto the first morning departure, and sent the confirmation right in the chat. She never opened an app, waited on hold, or hunted for an email address. By sunrise, thousands of other customers across time zones had quietly had the same experience: questions answered, problems solved, and worries eased in the same place they already talked to friends and family. The launch wasn't about technology so much as keeping a simple promise: whenever you need us, day or night, we're already there.</p>
+<a class="next" href="#storyboard">View storyboard &nbsp; ↓</a></div>
+<div class="art" role="img" aria-label="A traveler in a yellow coat faces a cancelled flight at 2:07 a.m."></div>
+</section>
+<section id="storyboard">
+<small>02 / 03</small><div class="row"><h2>The storyboard</h2><a class="next" href="board.png" target="_blank">Full size ↗</a></div>
+<a class="board" href="board.png" target="_blank"><img src="board.png" alt="Nine panels follow the traveler from cancellation to WhatsApp rebooking and sunrise departure, alongside customers around the world."></a>
+</section>
+<section id="videos">
+<small>03 / 03</small><div class="row"><h2>The videos</h2><a class="next" href="#concept">Back to top ↑</a></div>
+<div class="films">
+<figure><video controls playsinline preload="metadata" src="landscape.mp4" aria-label="Landscape film"></video><figcaption>Landscape / 16:9</figcaption></figure>
+<figure><video controls playsinline preload="metadata" src="portrait.mp4" aria-label="Portrait film"></video><figcaption>Portrait / 9:16</figcaption></figure>
+</div></section>
+</main>
+<script>
+const videos=document.querySelectorAll('video');
+videos.forEach(v=>v.onplay=()=>videos.forEach(w=>{if(w!==v)w.pause()}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>{
+if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','location');
+else a.removeAttribute('aria-current')
+})
+}),{threshold:0.4});
+document.querySelectorAll('section').forEach(s=>observer.observe(s));
+</script>
+</html>
